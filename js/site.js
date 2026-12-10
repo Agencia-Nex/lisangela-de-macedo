@@ -192,24 +192,6 @@
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
   }
 
-  /* Preferências de cookies: só faz sentido se houver ferramenta de medição configurada */
-  var cfg = window.NEX_METRICS || {};
-  var hasTracking = !!(cfg.gtm || cfg.ga4 || cfg.metaPixel);
-  [].forEach.call(doc.querySelectorAll('[data-cookie-prefs]'), function (b) {
-    if (!hasTracking) { b.hidden = true; return; }
-    b.addEventListener('click', function () {
-      try { localStorage.removeItem('nex-consent'); } catch (e) {}
-      location.reload();
-    });
-  });
-
-  /* O botão flutuante sobe enquanto o aviso de cookies estiver visível */
-  function checkConsent() {
-    var has = !!doc.querySelector('[role="region"][aria-label="Aviso de cookies"]');
-    root.classList.toggle('has-consent', has);
-  }
-  if ('MutationObserver' in window) {
-    new MutationObserver(checkConsent).observe(doc.body, { childList: true });
-  }
-  checkConsent();
+  /* Sem ferramenta de medição no site: botão de preferências de cookies fica oculto */
+  [].forEach.call(doc.querySelectorAll('[data-cookie-prefs]'), function (b) { b.hidden = true; });
 })();
