@@ -192,6 +192,4 @@
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
   }
 
-  /* Sem ferramenta de medição no site: botão de preferências de cookies fica oculto */
-  [].forEach.call(doc.querySelectorAll('[data-cookie-prefs]'), function (b) { b.hidden = true; });
 })();
